@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor & Raíz | Restaurante Gourmet</title>
+    <!-- Tailwind CSS para diseño rápido y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .menu-card:hover .menu-img {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-stone-50 text-stone-900">
+
+    <!-- Hero Section -->
+    <header class="relative h-96 flex items-center justify-center text-white overflow-hidden">
+        <img 
+          src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1500&q=80" 
+          class="absolute inset-0 w-full h-full object-cover brightness-50"
+          alt="Interior del restaurante"
+        >
+        <div class="relative z-10 text-center px-4">
+          <h1 class="text-5xl md:text-7xl mb-4">Sabor & Raíz</h1>
+          <p class="text-xl md:text-2xl font-light tracking-widest uppercase">Gastronomía Contemporánea</p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-12">
+        
+        <!-- Sección de Menú -->
+        <section class="mb-20">
+          <div class="flex items-center gap-3 mb-10 border-b border-stone-200 pb-4">
+            <i data-lucide="utensils" class="text-amber-600 w-8 h-8"></i>
+            <h2 class="text-3xl">Nuestro Menú Digital</h2>
+          </div>
+
+          <div id="menu-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+            <!-- Los platos se generarán aquí con JavaScript -->
+          </div>
+        </section>
+
+        <!-- Sección de Opiniones -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+          
+          <!-- Formulario de Opinión -->
+          <div class="lg:col-span-1">
+            <div class="sticky top-8 bg-white p-8 rounded-2xl shadow-sm border border-stone-100">
+              <h3 class="text-2xl mb-6 flex items-center gap-2">
+                <i data-lucide="message-square" class="text-amber-600"></i>
+                Déjanos tu opinión
+              </h3>
+              <form id="form-opinion" class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium text-stone-700 mb-1">Nombre</label>
+                  <input 
+                    type="text" 
+                    id="input-nombre"
+                    required
+                    placeholder="Tu nombre"
+                    class="w-full px-4 py-2 rounded-lg border border-stone-200 focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none transition-all"
+                  >
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-stone-700 mb-1">Calificación</label>
+                  <div id="star-rating" class="flex gap-1">
+                    <!-- Estrellas generadas por JS -->
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-stone-700 mb-1">Tu experiencia</label>
+                  <textarea 
+                    id="input-comentario"
+                    rows="3"
+                    required
+                    placeholder="¿Qué te pareció la comida?"
+                    class="w-full px-4 py-2 rounded-lg border border-stone-200 focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none transition-all resize-none"
+                  ></textarea>
+                </div>
+                <button 
+                  type="submit"
+                  class="w-full bg-stone-900 text-white py-3 rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-stone-800 transition-colors"
+                >
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  Enviar Comentario
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Listado de Opiniones -->
+          <div class="lg:col-span-2 space-y-6">
+            <h3 class="text-2xl mb-6">Comentarios de la Comunidad</h3>
+            <div id="opiniones-list" class="space-y-6">
+                <!-- Comentarios generados por JS -->
+            </div>
+          </div>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-12 mt-20">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div>
+            <h4 class="text-white text-xl mb-4 font-serif">Sabor & Raíz</h4>
+            <p class="text-sm leading-relaxed">Cocinamos con pasión, respetando el ingrediente y la tradición, pero siempre mirando al futuro.</p>
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <i data-lucide="map-pin" class="text-amber-600 w-5 h-5"></i>
+              <span>Av. de las Estrellas 45, Colonia Gourmet</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <i data-lucide="clock" class="text-amber-600 w-5 h-5"></i>
+              <span>Mar - Dom: 13:00 - 23:00</span>
+            </div>
+          </div>
+          <div class="text-right flex flex-col justify-end">
+            <p class="text-xs">&copy; 2024 Sabor & Raíz. Experiencia Digital.</p>
+          </div>
+        </div>
+    </footer>
+
+    <script>
+        // Datos iniciales
+        let menu = [
+            { id: 1, nombre: "Rib Eye a la Leña", descripcion: "400g de corte premium con mantequilla de romero y papas rústicas.", precio: 450, imagen: "https://images.unsplash.com/photo-1546241072-48010ad2862c?auto=format&fit=crop&w=600&q=80", categoria: "Platos Fuertes", likes: 24 },
+            { id: 2, nombre: "Tacos de Atún Aleta Azul", descripcion: "Tres piezas con costra de ajonjolí, mayo-chipotle y aguacate.", precio: 280, imagen: "https://images.unsplash.com/photo-1512838243191-e81e8f66f1fd?auto=format&fit=crop&w=600&q=80", categoria: "Entradas", likes: 42 },
+            { id: 3, nombre: "Risotto de Setas Silvestres", descripcion: "Arroz carnaroli con mezcla de hongos, parmesano y aceite de trufa.", precio: 320, imagen: "https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=600&q=80", categoria: "Platos Fuertes", likes: 15 },
+            { id: 4, nombre: "Volcán de Chocolate", descripcion: "Postre tibio con centro líquido, acompañado de helado de vainilla.", precio: 150, imagen: "https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=600&q=80", categoria: "Postres", likes: 89 }
+        ];
+
+        let opiniones = [
+            { id: 1, usuario: "Carlos R.", comentario: "La carne estaba en su punto exacto. Gran servicio.", estrellas: 5, fecha: "Hace 2 días" },
+            { id: 2, usuario: "Ana M.", comentario: "El risotto tiene un aroma increíble, muy recomendado.", estrellas: 4, fecha: "Hace 1 semana" }
+        ];
+
+        let estrellasSeleccionadas = 5;
+
+        // Renderizar Menú
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            container.innerHTML = menu.map(item => `
+                <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100 flex flex-col sm:flex-row">
+                    <div class="sm:w-48 h-48 sm:h-auto overflow-hidden">
+                        <img src="${item.imagen}" alt="${item.nombre}" class="menu-img w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-bold">${item.nombre}</h3>
+                                <span class="text-amber-700 font-bold text-lg">$${item.precio}</span>
+                            </div>
+                            <p class="text-stone-600 text-sm mb-4 leading-relaxed">${item.descripcion}</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-xs font-semibold px-2 py-1 bg-stone-100 text-stone-500 rounded uppercase tracking-wider">
+                                ${item.categoria}
+                            </span>
+                            <button onclick="handleLike(${item.id})" class="flex items-center gap-2 text-rose-500 hover:bg-rose-50 px-3 py-1.5 rounded-full transition-colors border border-transparent hover:border-rose-100">
+                                <i data-lucide="heart" class="w-4 h-4" ${item.likes > 0 ? 'fill="currentColor"' : ''}></i>
+                                <span class="font-medium">${item.likes}</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Renderizar Opiniones
+        function renderOpiniones() {
+            const list = document.getElementById('opiniones-list');
+            list.innerHTML = opiniones.map(op => `
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100 transition-all hover:translate-x-1">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h4 class="font-bold text-lg">${op.usuario}</h4>
+                            <span class="text-xs text-stone-400 uppercase tracking-tighter">${op.fecha}</span>
+                        </div>
+                        <div class="flex gap-0.5 text-amber-500">
+                            ${Array(5).fill(0).map((_, i) => `<i data-lucide="star" class="w-4 h-4 ${i < op.estrellas ? 'fill-current' : 'text-stone-200' }"></i>`).join('')}
+                        </div>
+                    </div>
+                    <p class="text-stone-600 italic">"${op.comentario}"</p>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Manejar Like
+        window.handleLike = (id) => {
+            menu = menu.map(item => item.id === id ? { ...item, likes: item.likes + 1 } : item);
+            renderMenu();
+        };
+
+        // Renderizar selector de estrellas
+        function renderStarSelector() {
+            const container = document.getElementById('star-rating');
+            container.innerHTML = [1,2,3,4,5].map(num => `
+                <button type="button" onclick="setEstrellas(${num})" class="transition-transform hover:scale-110">
+                    <i data-lucide="star" class="w-6 h-6 ${num <= estrellasSeleccionadas ? 'text-amber-500 fill-amber-500' : 'text-stone-300'}"></i>
+                </button>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        window.setEstrellas = (n) => {
+            estrellasSeleccionadas = n;
+            renderStarSelector();
+        };
+
+        // Formulario
+        document.getElementById('form-opinion').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const usuario = document.getElementById('input-nombre').value;
+            const comentario = document.getElementById('input-comentario').value;
+
+            const nuevaOp = {
+                id: Date.now(),
+                usuario,
+                comentario,
+                estrellas: estrellasSeleccionadas,
+                fecha: "Hoy mismo"
+            };
+
+            opiniones = [nuevaOp, ...opiniones];
+            e.target.reset();
+            estrellasSeleccionadas = 5;
+            renderOpiniones();
+            renderStarSelector();
+        });
+
+        // Inicio
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMenu();
+            renderOpiniones();
+            renderStarSelector();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
